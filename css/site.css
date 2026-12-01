@@ -931,3 +931,16 @@ h3, .h3-like { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1
 @media (prefers-reduced-motion: reduce) { .menu-btn::after { animation: none; opacity: .55; } .menu-btn::before { animation: none; opacity: 0; } }
 /* burst wins over the regular rhythm while it plays */
 .menu-btn[aria-expanded="true"]::before { animation: oc-diverge 3.2s .9s infinite cubic-bezier(.2, .7, .2, 1), oc-burst .9s cubic-bezier(.2, .7, .2, 1) 1; }
+
+/* Name underline, as in the original logo: a thin metallic line with a bright glint in the middle */
+.brand-name { position: relative; }
+.brand-name::after {
+  content: ""; position: absolute; left: 2%; right: 2%; bottom: 2px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(120, 126, 133, 0) 0%, #8E949A 18%, #C9CDD1 40%, #FFFFFF 50%, #C9CDD1 60%, #8E949A 82%, rgba(120, 126, 133, 0) 100%);
+  background-size: 200% 100%; background-position: 50% 0;
+  box-shadow: 0 0 6px rgba(255, 255, 255, .55);
+  animation: oc-glint 6s 2s ease-in-out infinite;
+}
+@keyframes oc-glint { 0%, 100% { background-position: 50% 0; } 45% { background-position: 0% 0; } 55% { background-position: 100% 0; } }
+@media (max-width: 600px) { .brand-name::after { height: 1.5px; bottom: 1px; } }
+@media (prefers-reduced-motion: reduce) { .brand-name::after { animation: none; } }
