@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OperaCore Tech — site stylesheet (design system v3, unified)
+   OperaCore Tech — site stylesheet (design system v5, unified)
    One token set, one radius scale, one type scale. No inline styles (CSP).
    Approved logo files are displayed as-is: no filters, recolouring or cropping.
    ========================================================================== */
@@ -64,7 +64,7 @@
   --step-1: 1.1875rem;
   --step-2: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
   --step-3: clamp(1.75rem, 1.3rem + 1.6vw, 2.625rem);
-  --step-4: clamp(2.5rem, 1.5rem + 3.6vw, 4.75rem);
+  --step-4: clamp(2.2rem, 1.4rem + 3vw, 4rem);
 
   /* Shape: actions and fields = sm, panels and art = md, labels = pill */
   --r-sm: 8px;
@@ -77,9 +77,12 @@
   --hero-top: clamp(56px, 7vw, 104px);
   --hero-bottom: clamp(64px, 7vw, 112px);
   --head-gap: clamp(36px, 4vw, 56px);
-  --header-h: 72px;
+  --header-h: 116px;
 
   --shadow-art: 0 1px 0 rgba(17, 18, 20, 0.04), 0 24px 56px -28px rgba(36, 40, 45, 0.28);
+  /* one card shadow, same light as the art; hover lifts towards --shadow-art */
+  --shadow-card: 0 1px 0 rgba(17, 18, 20, 0.03), 0 8px 22px -16px rgba(42, 46, 51, 0.42);
+  --step-5: clamp(2.3rem, 1.3rem + 3.6vw, 4.4rem);
   --ease: cubic-bezier(.2, .7, .2, 1);
 
   color-scheme: light;
@@ -123,11 +126,11 @@ h3, .h3-like { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1
    3. Brand (approved files only, displayed untouched)
    -------------------------------------------------------------------------- */
 .brand-logo { display: block; max-width: 100%; height: auto; object-fit: contain; filter: none; opacity: 1; transform: none; mix-blend-mode: normal; }
-.brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; white-space: nowrap; text-decoration: none; color: var(--black); }
+.brand { display: flex; align-items: center; gap: 18px; flex-shrink: 0; white-space: nowrap; text-decoration: none; color: var(--black); }
 .brand:hover { color: var(--black); }
 /* The emblem file carries the plate colour; rounding its box turns it into a plate chip. */
-.brand-emblem { height: 50px; width: auto; border-radius: var(--r-sm); }
-.brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.32rem; letter-spacing: -0.015em; }
+.brand-emblem { height: 92px; width: auto; border-radius: var(--r-sm); }
+.brand-name { font-family: var(--font-display); font-weight: 700; font-size: 2.6rem; line-height: 1; letter-spacing: -0.025em; letter-spacing: -0.015em; }
 .logo-plate { background: var(--plate); border-radius: var(--r-md); display: grid; place-items: center; overflow: hidden; }
 .logo-plate-sm { width: 240px; }
 .hero-logo { padding: 8px; }
@@ -137,15 +140,14 @@ h3, .h3-like { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1
    -------------------------------------------------------------------------- */
 .site-header {
   position: sticky; top: 0; z-index: 20;
-  background: rgba(246, 244, 242, 0.88);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
-  border-bottom: 1px solid var(--line);
+  background: var(--plate); /* same as the logo file background: the emblem sits seamlessly */
+  border-bottom: 1px solid var(--line-dark);
 }
-.header-row { display: flex; align-items: center; gap: 24px; min-height: var(--header-h); }
-.site-nav { display: flex; align-items: center; gap: 24px; margin-left: auto; }
-.site-nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.header-row { display: flex; align-items: center; gap: 20px; min-height: var(--header-h); }
+.site-nav { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+.site-nav ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .site-nav ul a {
-  display: block; padding: 8px 10px; border-radius: var(--r-sm);
+  display: block; padding: 8px 8px; border-radius: var(--r-sm);
   color: var(--graphite); text-decoration: none; font-size: 0.9rem; font-weight: 500; white-space: nowrap;
   transition: background .2s, color .2s;
 }
@@ -156,7 +158,7 @@ h3, .h3-like { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1
   background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-sm);
   padding: 9px 16px; color: var(--black); cursor: pointer;
 }
-@media (max-width: 1360px) {
+@media (max-width: 1560px) {
   .menu-btn { display: inline-block; }
   .site-nav {
     display: none; position: absolute; left: 0; right: 0; top: 100%;
@@ -213,10 +215,11 @@ h3, .h3-like { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1
   display: flex; align-items: center; gap: 12px;
 }
 .eyebrow::before { content: ""; flex: none; width: 24px; height: 2px; background: var(--energy); border-radius: 2px; }
-.lead { font-size: var(--step-1); line-height: 1.55; color: var(--graphite); max-width: 40em; }
+.lead { font-size: var(--step-1); line-height: 1.55; color: var(--graphite); max-width: 36em; text-wrap: pretty; }
 .stack { display: grid; gap: 20px; align-content: start; }
 .stack-lg { display: grid; gap: 32px; align-content: start; }
-.head { display: grid; gap: 16px; max-width: 46em; margin-bottom: var(--head-gap); }
+.head { display: grid; gap: 18px; max-width: 46em; margin-bottom: var(--head-gap); }
+.head .lead { margin-top: 2px; }
 .prose { max-width: 42em; display: grid; gap: 16px; align-content: start; color: var(--graphite); }
 .prose p { color: var(--graphite); }
 .band-dark .prose p { color: var(--on-dark-muted); }
@@ -307,7 +310,7 @@ h3, .h3-like { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1
 /* --------------------------------------------------------------------------
    9. Statements
    -------------------------------------------------------------------------- */
-.statement { font-family: var(--font-display); font-size: var(--step-4); font-weight: 600; letter-spacing: -0.045em; line-height: 1.04; color: var(--black); max-width: 13em; text-wrap: balance; }
+.statement { font-family: var(--font-display); font-size: clamp(2.1rem, 1.35rem + 2.6vw, 3.9rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; color: var(--black); max-width: 13em; text-wrap: balance; }
 .statement em { font-style: normal; color: var(--titanium); }
 .band-dark .statement { color: var(--on-dark-strong); }
 .band-dark .statement em { color: var(--on-dark-muted); }
@@ -458,14 +461,14 @@ h3, .h3-like { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1
    17. Spacing utilities (no inline styles: CSP style-src forbids them)
    -------------------------------------------------------------------------- */
 .mt-8 { margin-top: 8px; } .mt-12 { margin-top: 12px; } .mt-14 { margin-top: 14px; }
-.mt-24 { margin-top: 24px; } .mt-28 { margin-top: 28px; } .mt-40 { margin-top: 40px; }
+.mt-24 { margin-top: 24px; } .mt-28 { margin-top: 28px; } .mt-40 { margin-top: 40px; } .mt-80 { margin-top: clamp(48px, 6vw, 88px); }
 @media (max-width: 560px) {
   .cap-group li { flex-direction: column; align-items: flex-start; gap: 8px; }
   .hero .actions .btn, .product-hero .actions .btn { flex: 1 1 100%; }
 }
 
 /* --------------------------------------------------------------------------
-   Visualization B — one foundation, five product directions (image-based)
+   Visualization B — four applications resting on OperaCore (image-based)
    -------------------------------------------------------------------------- */
 .fv { padding: clamp(16px, 2.6vw, 32px); }
 .fv-products { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
@@ -604,3 +607,218 @@ h3, .h3-like { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1
 /* OperaCore row on the Applications page: the core, set apart from the applications */
 .core-row { border-top: 2px solid var(--energy); }
 .products + .products .product-row:first-child { border-top: 0; }
+
+/* ==========================================================================
+   v5 — inner-page heroes, OperaCore flagship, rhythm, details
+   ========================================================================== */
+
+/* Inner-page hero: text left, a considered composition right */
+.ph-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: clamp(32px, 5vw, 88px); align-items: center; }
+.ph-text { min-width: 0; }
+.page-hero-split h1 { max-width: 12.5em; font-size: clamp(2.4rem, 1.45rem + 3.1vw, 4.25rem); }
+.page-hero-split .lead { max-width: 34em; }
+.ph-aside { min-width: 0; }
+@media (prefers-reduced-motion: no-preference) { .ph-aside { animation: rise .8s var(--ease) .08s both; } }
+@media (max-width: 960px) {
+  .ph-grid { grid-template-columns: 1fr; gap: 36px; }
+  .ph-aside { max-width: 640px; }
+}
+
+/* Crop of the OperaCore sculpture (same file, same light; only the frame changes) */
+.ph-crop-frame { display: block; aspect-ratio: 5 / 4; overflow: hidden; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface-2); box-shadow: var(--shadow-art); }
+.ph-crop-frame img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; box-shadow: none; transform: scale(1.32); transform-origin: 50% 44%; }
+.core-art .ph-crop-frame img { border: 0; box-shadow: none; border-radius: 0; }
+.crop-detail .ph-crop-frame img { transform: scale(2.1); transform-origin: 64% 40%; }
+.crop-wide .ph-crop-frame { aspect-ratio: 16 / 11; }
+.crop-wide .ph-crop-frame img { transform: scale(1.12); transform-origin: 50% 46%; }
+@media (max-width: 960px) { .ph-crop-frame { aspect-ratio: 16 / 10; } }
+
+/* Applications mosaic: four application pictures around one shared label */
+.ph-mosaic ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ph-mosaic a { display: block; position: relative; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); box-shadow: var(--shadow-card); color: var(--black); text-decoration: none; transition: box-shadow .25s var(--ease), transform .25s var(--ease), border-color .25s var(--ease); }
+.ph-mosaic a:hover, .ph-mosaic a:focus-visible { box-shadow: var(--shadow-art); transform: translateY(-2px); border-color: var(--line-strong); }
+.ph-mosaic img { display: block; width: 100%; aspect-ratio: 1000 / 720; object-fit: cover; }
+.ph-mosaic a span { position: absolute; left: 8px; bottom: 8px; padding: 4px 10px; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.92); border: 1px solid var(--line); font: 600 0.8rem var(--font-display); letter-spacing: -0.005em; }
+.ph-mosaic-base { margin-top: 12px; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--r-md); border: 1px solid var(--line-strong); border-top: 2px solid var(--energy); background: linear-gradient(135deg, #FFFFFF 0%, #ECEAE7 60%, #DFDCD9 100%); box-shadow: var(--shadow-card); font-family: var(--font-display); font-weight: 600; color: var(--black); }
+.ph-mosaic-base small { font: 400 var(--step--2) var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--energy-text); margin-left: auto; }
+.ph-mosaic figcaption, .ph-stages figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 14px; font: 400 var(--step--2) var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--titanium); }
+@media (max-width: 420px) { .ph-mosaic-base { flex-wrap: wrap; } .ph-mosaic-base small { margin-left: 0; } }
+
+/* Typographic index ("On this page") */
+.ph-index { border-top: 2px solid var(--black); }
+.ph-index-label { margin: 0; padding: 14px 0 6px; font: 500 var(--step--2) var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--titanium); }
+.ph-index ol { list-style: none; margin: 0; padding: 0; counter-reset: ix; }
+.ph-index li { counter-increment: ix; border-bottom: 1px solid var(--line-strong); }
+.ph-index a { display: grid; grid-template-columns: 2.6em minmax(0, 1fr) auto; align-items: baseline; gap: 8px; padding: 18px 0; color: var(--black); text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.45rem); letter-spacing: -0.02em; line-height: 1.2; transition: color .2s, padding .25s var(--ease); }
+.ph-index a::before { content: counter(ix, decimal-leading-zero); font: 400 0.76rem var(--font-mono); letter-spacing: 0.06em; color: var(--energy-text); }
+.ph-index a::after { content: "→"; font-size: 1rem; color: var(--titanium); transition: transform .2s var(--ease), color .2s; }
+.ph-index a:hover { color: var(--energy-text); }
+.ph-index a:hover::after { transform: translateX(4px); color: var(--energy-text); }
+
+/* Learning stages: titanium bars that grow, an accumulation */
+.ph-stages ol { list-style: none; margin: 0; padding: clamp(18px, 2.6vw, 32px); display: grid; gap: 12px; background: linear-gradient(160deg, #FBFAF8 0%, #E9E7E4 100%); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-art); }
+.ph-stages li { display: grid; grid-template-columns: 2.2em minmax(7.5em, 0.9fr) minmax(0, 2fr); align-items: center; gap: 10px; min-width: 0; }
+.ph-stages li span { font: 500 0.72rem var(--font-mono); color: var(--energy-text); letter-spacing: 0.06em; }
+.ph-stages strong { font: 600 0.95rem var(--font-display); color: var(--black); letter-spacing: -0.01em; }
+.ph-stages b { grid-column: 3; grid-row: 1; display: block; height: 22px; border-right: 3px solid var(--energy); border-radius: 2px; background: linear-gradient(180deg, #F4F5F6 0%, #C9CDD1 45%, #8C9298 100%); box-shadow: 0 8px 14px -10px rgba(42, 46, 51, .55); }
+.ph-stages li:nth-child(1) b { width: 22%; } .ph-stages li:nth-child(2) b { width: 37%; } .ph-stages li:nth-child(3) b { width: 52%; }
+.ph-stages li:nth-child(4) b { width: 67%; } .ph-stages li:nth-child(5) b { width: 83%; } .ph-stages li:nth-child(6) b { width: 100%; }
+@media (max-width: 420px) { .ph-stages li { grid-template-columns: 2em 7em minmax(0, 1fr); gap: 8px; } .ph-stages strong { font-size: 0.86rem; } }
+
+/* Contact card in the hero */
+.ph-card { background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--energy); border-radius: var(--r-md); box-shadow: var(--shadow-art); padding: clamp(22px, 3vw, 36px); display: grid; gap: 18px; }
+.ph-card .mono { font-size: clamp(1rem, 0.85rem + 0.7vw, 1.35rem); overflow-wrap: anywhere; }
+.ph-card .mono a { color: var(--black); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+.ph-card .mono a:hover { border-color: var(--energy); color: var(--energy-text); }
+.ph-card .muted { font-size: 0.92rem; }
+
+/* Logo plate in a hero: container is exactly the plate colour */
+.ph-logo { background: var(--plate); border-radius: var(--r-md); padding: clamp(12px, 2vw, 24px); display: grid; place-items: center; box-shadow: var(--shadow-art); }
+
+/* --------------------------------------------------------------------------
+   OperaCore flagship
+   -------------------------------------------------------------------------- */
+.core-hero { padding-block: var(--hero-top) var(--hero-bottom); }
+.core-hero-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.core-hero h1 { font-size: var(--step-5); letter-spacing: -0.05em; line-height: 1; margin-top: 20px; }
+.core-hero .product-sub { margin-top: 20px; max-width: 20em; }
+.core-hero .lead { margin-top: 18px; font-size: var(--step-0); line-height: 1.65; max-width: 36em; }
+.core-hero .lead + .lead { margin-top: 12px; }
+.core-stage img { aspect-ratio: 1000 / 720; }
+@media (max-width: 960px) { .core-hero-grid { grid-template-columns: 1fr; } }
+
+.statement-xl { font-family: var(--font-display); font-size: var(--step-5); font-weight: 600; letter-spacing: -0.05em; line-height: 1.02; color: var(--black); max-width: 14em; text-wrap: balance; margin: 20px 0 0; }
+.statement-xl em { font-style: normal; color: var(--titanium); }
+.manifesto-grid { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+@media (max-width: 960px) { .manifesto-grid { grid-template-columns: 1fr; } }
+
+/* One brain, many domains: four applications around one core */
+.ob { padding: clamp(18px, 3vw, 40px); }
+.ob-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 3.4vw, 56px); align-items: center; }
+.ob-apps { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(14px, 2vw, 24px); }
+.ob-app { position: relative; min-width: 0; }
+.ob-app a { display: grid; grid-template-columns: 42% minmax(0, 1fr); align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; color: var(--text); text-decoration: none; box-shadow: var(--shadow-card); transition: box-shadow .25s var(--ease), transform .25s var(--ease), border-color .25s var(--ease); }
+.ob-app a:hover, .ob-app a:focus-visible { box-shadow: var(--shadow-art); transform: translateY(-2px); border-color: var(--line-strong); }
+.ob-app img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-right: 1px solid var(--line); background: var(--surface-2); }
+.ob-app-text { padding: 10px 14px; display: grid; gap: 4px; min-width: 0; }
+.ob-app-text strong { font: 600 0.98rem var(--font-display); color: var(--black); letter-spacing: -0.01em; }
+.ob-app-text span { font-size: 0.78rem; line-height: 1.35; color: var(--muted); }
+.ob-app::after { content: ""; position: absolute; top: 50%; width: clamp(20px, 3.4vw, 56px); height: 2px; background: linear-gradient(90deg, var(--line-strong), var(--energy)); }
+.ob-left .ob-app::after { left: 100%; }
+.ob-right .ob-app::after { right: 100%; background: linear-gradient(90deg, var(--energy), var(--line-strong)); }
+.ob-core { display: grid; gap: 10px; justify-items: center; text-align: center; }
+.ob-core-art { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line-strong); box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.7), 0 0 0 9px rgba(10, 132, 245, 0.35), var(--shadow-art); }
+.ob-core-art img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); transform-origin: 50% 46%; }
+.ob-core-name { margin: 14px 0 0; font: 650 var(--step-2) var(--font-display); letter-spacing: -0.02em; color: var(--black); }
+.ob-core-sub { margin: 0; font: 400 var(--step--2) var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--energy-text); }
+@media (max-width: 960px) {
+  .ob-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ob-core { grid-column: 1 / -1; grid-row: 1; max-width: 320px; justify-self: center; }
+  .ob-app::after { display: none; }
+}
+@media (max-width: 560px) {
+  .ob-grid { grid-template-columns: 1fr; gap: 14px; }
+  .ob-core { max-width: 240px; margin-bottom: 8px; }
+}
+
+/* Partnership: people / OperaCore / shared intelligence, read as one line */
+.trio { list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); position: relative; }
+.trio li { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-card); padding: clamp(20px, 2.4vw, 30px); display: grid; gap: 12px; align-content: start; }
+.trio li + li::before { content: ""; position: absolute; top: 38px; left: calc(-1 * clamp(12px, 1.6vw, 20px)); width: clamp(12px, 1.6vw, 20px); height: 2px; background: var(--energy); }
+.trio li:last-child { border-color: rgba(10, 132, 245, 0.5); }
+.trio-label { font: 500 var(--step--2) var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--energy-text); }
+.trio p { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.08rem, 0.95rem + 0.45vw, 1.3rem); line-height: 1.38; letter-spacing: -0.012em; color: var(--black); }
+@media (max-width: 860px) {
+  .trio { grid-template-columns: 1fr; }
+  .trio li + li::before { top: calc(-1 * clamp(12px, 1.6vw, 20px)); left: 32px; width: 2px; height: clamp(12px, 1.6vw, 20px); }
+}
+
+/* Image-led section */
+.art-lead { margin-bottom: clamp(24px, 3vw, 40px); }
+
+/* Value as a numbered four-column grid */
+.value-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 2.6vw, 40px); counter-reset: v; }
+.value-grid li { counter-increment: v; border-top: 2px solid var(--black); padding-top: 18px; display: grid; gap: 10px; align-content: start; }
+.value-grid li::before { content: counter(v, decimal-leading-zero); font: 400 0.76rem var(--font-mono); letter-spacing: 0.06em; color: var(--energy-text); }
+.value-grid strong { font: 600 var(--step-1) var(--font-display); letter-spacing: -0.015em; line-height: 1.25; color: var(--black); }
+.value-grid span { color: var(--muted); }
+@media (max-width: 960px) { .value-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(20px, 3vw, 40px); } }
+@media (max-width: 560px) { .value-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+/* Full-width statement band: statement across, text in two columns below */
+.band-statement .statement { max-width: 16em; margin-top: 20px; }
+.prose-cols { margin-top: clamp(32px, 4vw, 56px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(28px, 5vw, 80px); max-width: 1040px; }
+.prose-cols p { color: var(--on-dark-muted); font-size: var(--step-1); line-height: 1.55; }
+@media (max-width: 760px) { .prose-cols { grid-template-columns: 1fr; } }
+
+/* Feature split (image left, text right) */
+.feature-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+@media (max-width: 960px) { .feature-split { grid-template-columns: 1fr; } }
+
+/* About: mission and vision as two quiet panels */
+.mv { display: grid; gap: 16px; }
+.mv > div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-card); padding: clamp(20px, 2.6vw, 32px); display: grid; gap: 10px; }
+.band-plate .mv > div { background: var(--bg); }
+
+/* 404 */
+.nf .actions { margin-top: 32px; }
+
+/* --------------------------------------------------------------------------
+   Details: hover, focus, cards, reduced motion
+   -------------------------------------------------------------------------- */
+.lc-phase, .flow-step, .org-node { box-shadow: var(--shadow-card); }
+.btn:focus-visible { outline: 2px solid var(--energy); outline-offset: 3px; border-radius: var(--r-sm); }
+.btn-line:hover { box-shadow: var(--shadow-card); }
+.product-row { transition: background .25s var(--ease); border-radius: 0; }
+.product-row:focus-visible { outline: 2px solid var(--energy); outline-offset: 4px; border-radius: var(--r-sm); }
+.product-row:focus-visible .row-title { color: var(--energy-text); }
+.site-nav ul a:focus-visible { outline-offset: 0; }
+.ph-index a:focus-visible, .ph-mosaic a:focus-visible, .ob-app a:focus-visible, .fv-card a:focus-visible { outline: 2px solid var(--energy); outline-offset: 3px; }
+.prose a:not(.btn), .note a, .mt-24 > a, .mt-28 > a { text-decoration-color: rgba(0, 96, 191, 0.35); }
+.prose a:not(.btn):hover, .note a:hover { text-decoration-color: currentColor; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .fv-card a:hover, .ph-mosaic a:hover, .ob-app a:hover, .product-row:hover .product-thumb { transform: none; }
+}
+
+/* Header logo: the emblem leads, the name follows (Owner request, 1 Dec 2026) */
+@media (max-width: 900px) {
+  :root { --header-h: 96px; }
+  .brand-emblem { height: 76px; }
+  .brand-name { font-size: 2.1rem; }
+}
+@media (max-width: 600px) {
+  :root { --header-h: 76px; }
+  .brand { gap: 8px; }
+  .brand-emblem { height: 52px; }
+  .brand-name { font-size: 1.42rem; }
+  .header-row { gap: 10px; }
+}
+@media (max-width: 370px) {
+  .brand-emblem { height: 44px; }
+  .brand-name { font-size: 1.22rem; }
+}
+
+/* Header: the company name sits on the bottom line of the emblem, apart from the centred menu */
+.brand { align-items: flex-end; }
+.brand-name { padding-bottom: 10px; }
+@media (max-width: 900px) { .brand-name { padding-bottom: 9px; } }
+@media (max-width: 600px) { .brand-name { padding-bottom: 7px; } }
+
+/* Header spans the full window: brand in the left corner, navigation in the right corner */
+.site-header .wrap {
+  max-width: none;
+  padding-left: max(clamp(16px, 2.2vw, 40px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 2.2vw, 40px), env(safe-area-inset-right, 0px));
+}
+
+/* Menu button: the titanium core icon (Owner-supplied artwork) */
+.menu-btn { padding: 0; border: 0; background: transparent; border-radius: 18px; align-items: center; gap: 10px; }
+.menu-icon { display: block; width: 64px; height: 64px; border-radius: 16px; background: #fff; box-shadow: 0 1px 0 rgba(17, 18, 20, .05), 0 10px 22px -12px rgba(10, 132, 245, .55); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.menu-label { font: 600 0.78rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--graphite); }
+.menu-btn:hover .menu-icon, .menu-btn:focus-visible .menu-icon { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(17, 18, 20, .05), 0 14px 28px -12px rgba(10, 132, 245, .8); }
+.menu-btn[aria-expanded="true"] .menu-icon { transform: rotate(45deg); }
+.menu-btn:focus-visible { outline: 2px solid var(--energy); outline-offset: 4px; }
+@media (max-width: 1560px) { .menu-btn { display: inline-flex; } }
+@media (max-width: 600px) { .menu-icon { width: 50px; height: 50px; border-radius: 13px; } .menu-label { display: none; } }
+@media (prefers-reduced-motion: reduce) { .menu-icon { transition: none; } .menu-btn[aria-expanded="true"] .menu-icon { transform: none; } }
