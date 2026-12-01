@@ -462,3 +462,50 @@ h3, .h3-like { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1
   .cap-group li { flex-direction: column; align-items: flex-start; gap: 8px; }
   .hero .actions .btn, .product-hero .actions .btn { flex: 1 1 100%; }
 }
+
+/* --------------------------------------------------------------------------
+   Visualization B — one foundation, five product directions (image-based)
+   -------------------------------------------------------------------------- */
+.fv { padding: clamp(16px, 2.6vw, 32px); }
+.fv-products { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
+.fv-card { position: relative; min-width: 0; }
+.fv-card a { display: flex; flex-direction: column; height: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; color: var(--text); text-decoration: none; transition: box-shadow .25s var(--ease), transform .25s var(--ease), border-color .25s var(--ease); }
+.fv-card a:hover, .fv-card a:focus-visible { box-shadow: var(--shadow-art); transform: translateY(-3px); border-color: var(--line-strong); }
+.fv-img { display: block; aspect-ratio: 1000 / 720; overflow: hidden; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.fv-img img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform .4s var(--ease); }
+.fv-card a:hover .fv-img img { transform: scale(1.06); }
+.fv-name { display: block; padding: 14px 14px 2px; font-family: var(--font-display); font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; color: var(--black); }
+.fv-kicker { display: block; padding: 0 14px 16px; font-size: 0.8rem; line-height: 1.35; color: var(--muted); }
+/* connectors from every product down to the foundation */
+.fv-card::after { content: ""; position: absolute; left: 50%; bottom: calc(-1 * clamp(18px, 2.4vw, 30px)); width: 2px; height: clamp(18px, 2.4vw, 30px); background: linear-gradient(var(--line-strong), var(--energy)); transform: translateX(-1px); }
+.fv-base { margin-top: clamp(18px, 2.4vw, 30px); display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); align-items: center; gap: clamp(16px, 3vw, 40px); background: linear-gradient(135deg, #FFFFFF 0%, #ECEAE7 55%, #DEDBD8 100%); border: 1px solid var(--line-strong); border-top: 2px solid var(--energy); border-radius: var(--r-md); padding: clamp(14px, 2vw, 22px) clamp(16px, 3vw, 36px); box-shadow: var(--shadow-art); }
+.fv-core { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-sm); background: var(--surface-2); }
+.fv-core img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transform: scale(1.15); }
+.fv-base-text { min-width: 0; display: grid; gap: 6px; }
+.fv-base-title { margin: 0; font-family: var(--font-display); font-weight: 650; font-size: var(--step-2); letter-spacing: -0.015em; color: var(--black); }
+.fv-base-sub { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.fv-base-gen { margin: 6px 0 0; font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; color: var(--energy-text); }
+@media (max-width: 900px) {
+  .fv-products { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .fv-card { grid-column: span 2; }
+  .fv-card:nth-child(4) { grid-column: 2 / span 2; }
+  .fv-card:nth-child(5) { grid-column: 4 / span 2; }
+  .fv-card::after { display: none; }
+  .fv-card:nth-child(n+4)::after { display: block; }
+}
+@media (max-width: 560px) {
+  .fv-products { grid-template-columns: 1fr; gap: 10px; }
+  .fv-card, .fv-card:nth-child(4), .fv-card:nth-child(5) { grid-column: auto; }
+  .fv-card a { flex-direction: row; align-items: center; }
+  .fv-img { flex: 0 0 44%; border-bottom: 0; border-right: 1px solid var(--line); }
+  .fv-card a > .fv-name, .fv-card a > .fv-kicker { flex: 1 1 auto; }
+  .fv-card a { display: grid; grid-template-columns: 44% minmax(0, 1fr); grid-template-rows: auto auto; }
+  .fv-img { grid-row: 1 / span 2; }
+  .fv-name { align-self: end; padding: 0 14px 2px; }
+  .fv-kicker { align-self: start; padding: 0 14px; }
+  .fv-card::after, .fv-card:nth-child(n+4)::after { display: none; }
+  .fv-card:last-child::after { display: block; }
+  .fv-base { grid-template-columns: 1fr; }
+  .fv-core { aspect-ratio: 16 / 8; }
+}
+@media (prefers-reduced-motion: reduce) { .fv-card a, .fv-img img { transition: none; } .fv-card a:hover { transform: none; } }
