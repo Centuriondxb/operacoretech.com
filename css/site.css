@@ -156,7 +156,7 @@ h3, .h3-like { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1
   background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-sm);
   padding: 9px 16px; color: var(--black); cursor: pointer;
 }
-@media (max-width: 1180px) {
+@media (max-width: 1360px) {
   .menu-btn { display: inline-block; }
   .site-nav {
     display: none; position: absolute; left: 0; right: 0; top: 100%;
@@ -468,7 +468,7 @@ h3, .h3-like { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1
    Visualization B — one foundation, five product directions (image-based)
    -------------------------------------------------------------------------- */
 .fv { padding: clamp(16px, 2.6vw, 32px); }
-.fv-products { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
+.fv-products { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
 .fv-card { position: relative; min-width: 0; }
 .fv-card a { display: flex; flex-direction: column; height: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; color: var(--text); text-decoration: none; transition: box-shadow .25s var(--ease), transform .25s var(--ease), border-color .25s var(--ease); }
 .fv-card a:hover, .fv-card a:focus-visible { box-shadow: var(--shadow-art); transform: translateY(-3px); border-color: var(--line-strong); }
@@ -487,12 +487,9 @@ h3, .h3-like { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1
 .fv-base-sub { margin: 0; color: var(--muted); font-size: 0.92rem; }
 .fv-base-gen { margin: 6px 0 0; font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; color: var(--energy-text); }
 @media (max-width: 900px) {
-  .fv-products { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .fv-card { grid-column: span 2; }
-  .fv-card:nth-child(4) { grid-column: 2 / span 2; }
-  .fv-card:nth-child(5) { grid-column: 4 / span 2; }
+  .fv-products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fv-card::after { display: none; }
-  .fv-card:nth-child(n+4)::after { display: block; }
+  .fv-card:nth-child(n+3)::after { display: block; }
 }
 @media (max-width: 560px) {
   .fv-products { grid-template-columns: 1fr; gap: 10px; }
@@ -548,7 +545,7 @@ h3, .h3-like { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1
 .lc-roles-label { font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; color: var(--titanium); padding-top: 2px; }
 @media (max-width: 900px) { .lc-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lc-phase + .lc-phase::before { display: none; } .lc-last { grid-column: 1 / -1; } }
 @media (max-width: 480px) { .lc-phases { grid-template-columns: 1fr; } }
-/* Flow (OperaCore AI) */
+/* Flow (OperaCore: knowledge first) */
 .flow-kicker { margin: 0 0 16px; font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; color: var(--titanium); }
 .flow-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
 .flow-step { position: relative; min-width: 0; display: grid; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 14px 16px; box-shadow: 0 6px 18px -14px rgba(42, 46, 51, .45); }
@@ -603,3 +600,7 @@ h3, .h3-like { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1
 }
 /* Remaining wide SVG (district): scale to fit on phones instead of scrolling */
 @media (max-width: 640px) { .scroll-x svg { min-width: 0; } }
+
+/* OperaCore row on the Applications page: the core, set apart from the applications */
+.core-row { border-top: 2px solid var(--energy); }
+.products + .products .product-row:first-child { border-top: 0; }
