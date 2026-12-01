@@ -822,3 +822,27 @@ h3, .h3-like { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1
 @media (max-width: 1560px) { .menu-btn { display: inline-flex; } }
 @media (max-width: 600px) { .menu-icon { width: 50px; height: 50px; border-radius: 13px; } .menu-label { display: none; } }
 @media (prefers-reduced-motion: reduce) { .menu-icon { transition: none; } .menu-btn[aria-expanded="true"] .menu-icon { transform: none; } }
+
+/* ---- Motion accents (Owner request, 2 Dec 2026): the only animated elements on a calm site ---- */
+/* Menu icon sits directly on the header plate: the white of the artwork multiplies into #EBE2E3 */
+.menu-btn { perspective: 600px; }
+.menu-icon { background: transparent; box-shadow: none; border-radius: 0; mix-blend-mode: multiply;
+  transform-style: preserve-3d; transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+.menu-btn:hover .menu-icon, .menu-btn:focus-visible .menu-icon { transform: rotateY(25deg); box-shadow: none; }
+/* Opening: one full turn around its own vertical axis; closing turns it back */
+.menu-btn[aria-expanded="true"] .menu-icon { transform: rotateY(360deg); }
+
+/* Logo: settles into place with a 3D turn on load; one full turn on hover */
+.brand { perspective: 900px; }
+.brand-emblem { transform-origin: 50% 50%; animation: oc-emblem-in 1.4s cubic-bezier(.2, .8, .2, 1) both; }
+.brand:hover .brand-emblem, .brand:focus-visible .brand-emblem { animation: oc-emblem-turn 1.2s cubic-bezier(.45, 0, .2, 1) both; }
+@keyframes oc-emblem-in { from { opacity: 0; transform: rotateY(-75deg) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes oc-emblem-turn { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-emblem, .brand:hover .brand-emblem, .brand:focus-visible .brand-emblem { animation: none; }
+  .menu-icon, .menu-btn[aria-expanded="true"] .menu-icon, .menu-btn:hover .menu-icon { transition: none; transform: none; }
+}
+/* Blend the whole button (not the 3D-transformed image) into the header plate, so the artwork's white disappears */
+.menu-btn { mix-blend-mode: multiply; }
+.menu-icon { mix-blend-mode: normal; }
