@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OperaCore Tech — site stylesheet (design system v5, unified)
+   OperaCore — site stylesheet (design system v5, unified)
    One token set, one radius scale, one type scale. No inline styles (CSP).
    Approved logo files are displayed as-is: no filters, recolouring or cropping.
    ========================================================================== */
@@ -781,6 +781,19 @@ h3, .h3-like { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1
   .fv-card a:hover, .ph-mosaic a:hover, .ob-app a:hover, .product-row:hover .product-thumb { transform: none; }
 }
 
+/* Animated illustrations (v5.3): each SVG also stops itself under reduced motion, but browsers do not
+   always pass the preference into an <img> document, so the page swaps in the still variant as well. */
+@media (prefers-reduced-motion: reduce) {
+  img[src="/art/core.svg"] { content: url("/art/core-still.svg"); }
+  img[src="/art/operacore-knowledge.svg"] { content: url("/art/operacore-knowledge-still.svg"); }
+  img[src="/art/dvs-ai-ecosystem.svg"] { content: url("/art/dvs-ai-ecosystem-still.svg"); }
+  img[src="/art/clinicos.svg"] { content: url("/art/clinicos-still.svg"); }
+  img[src="/art/forest-os.svg"] { content: url("/art/forest-os-still.svg"); }
+  img[src="/art/real-estate-os.svg"] { content: url("/art/real-estate-os-still.svg"); }
+  img[src="/art/dvs-wood.svg"] { content: url("/art/dvs-wood-still.svg"); }
+  img[src="/art/real-estate-district.svg"] { content: url("/art/real-estate-district-still.svg"); }
+}
+
 /* Header logo: the emblem leads, the name follows (Owner request, 1 Dec 2026) */
 @media (max-width: 900px) {
   :root { --header-h: 96px; }
@@ -812,135 +825,350 @@ h3, .h3-like { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1
   padding-right: max(clamp(16px, 2.2vw, 40px), env(safe-area-inset-right, 0px));
 }
 
-/* Menu button: the titanium core icon (Owner-supplied artwork) */
-.menu-btn { padding: 0; border: 0; background: transparent; border-radius: 18px; align-items: center; gap: 10px; }
-.menu-icon { display: block; width: 64px; height: 64px; border-radius: 16px; background: #fff; box-shadow: 0 1px 0 rgba(17, 18, 20, .05), 0 10px 22px -12px rgba(10, 132, 245, .55); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
-.menu-label { font: 600 0.78rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--graphite); }
-.menu-btn:hover .menu-icon, .menu-btn:focus-visible .menu-icon { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(17, 18, 20, .05), 0 14px 28px -12px rgba(10, 132, 245, .8); }
-.menu-btn[aria-expanded="true"] .menu-icon { transform: rotate(45deg); }
-.menu-btn:focus-visible { outline: 2px solid var(--energy); outline-offset: 4px; }
-@media (max-width: 1560px) { .menu-btn { display: inline-flex; } }
-@media (max-width: 600px) { .menu-icon { width: 50px; height: 50px; border-radius: 13px; } .menu-label { display: none; } }
-@media (prefers-reduced-motion: reduce) { .menu-icon { transition: none; } .menu-btn[aria-expanded="true"] .menu-icon { transform: none; } }
+/* ==========================================================================
+   Header motion: one energy, one organism (v5.3, 2 Dec 2026)
+   --------------------------------------------------------------------------
+   Every header effect runs on ONE clock (--oc-cycle, started once after the
+   emblem has settled) and uses ONE colour (--oc-e, the emblem's blue) and ONE
+   streak of light. Each effect owns a window of the same cycle, so the
+   energy reads as a single pulse flowing right to left:
 
-/* ---- Motion accents (Owner request, 2 Dec 2026): the only animated elements on a calm site ---- */
-/* Menu icon sits directly on the header plate: the white of the artwork multiplies into #EBE2E3 */
-.menu-btn { perspective: 600px; }
-.menu-icon { background: transparent; box-shadow: none; border-radius: 0; mix-blend-mode: multiply;
-  transform-style: preserve-3d; transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
-.menu-btn:hover .menu-icon, .menu-btn:focus-visible .menu-icon { transform: rotateY(25deg); box-shadow: none; }
-/* Opening: one full turn around its own vertical axis; closing turns it back */
-.menu-btn[aria-expanded="true"] .menu-icon { transform: rotateY(360deg); }
+     0%   the menu cube emits: its core brightens, a ring diverges
+     8%   a thin pulse leaves the cube along the header's energy line
+     36%  it enters the name underline (the metallic glint is that pulse)
+     50%  it reaches the blue arc of the emblem, which flares and settles
+     100% rest: the arc and the core keep a faint living glow
 
-/* Logo: settles into place with a 3D turn on load; one full turn on hover */
-.brand { perspective: 900px; }
-.brand-emblem { transform-origin: 50% 50%; animation: oc-emblem-in 1.4s cubic-bezier(.2, .8, .2, 1) both; }
-.brand:hover .brand-emblem, .brand:focus-visible .brand-emblem { animation: oc-emblem-turn 1.2s cubic-bezier(.45, 0, .2, 1) both; }
+   Above 1560 px the full navigation replaces the cube; the pulse then
+   starts where the navigation begins. On phones the connecting line is
+   omitted (there is no room for it); the cube, underline and arc keep the
+   same clock. Logo files are untouched: all light is drawn by overlays.
+   ========================================================================== */
+:root {
+  --oc-e: 10 132 245;            /* energy blue (#0A84F5, from the logo) */
+  --oc-hi: 214 238 255;          /* hot centre of the same light */
+  --oc-metal: #8E949A;           /* titanium line under the name */
+  --oc-cycle: 6s;                /* the one energy clock */
+  --oc-start: 1.4s;              /* the clock starts when the emblem has settled */
+  --oc-settle: 1.4s;             /* emblem settle-in on load */
+  --oc-turn: 1.1s;               /* every full turn (emblem hover, cube on open) */
+  --oc-ease: cubic-bezier(.35, 0, .15, 1);     /* all transforms */
+  --oc-breathe: cubic-bezier(.45, 0, .55, 1);  /* all light */
+  --oc-streak-w: 96px;           /* length of the travelling pulse */
+  /* one glow (arc and cube core) and one streak (line and underline) */
+  --oc-glow: radial-gradient(closest-side, rgb(var(--oc-hi) / .95) 0%, rgb(var(--oc-e) / .7) 26%, rgb(var(--oc-e) / .3) 56%, rgb(var(--oc-e) / .08) 80%, rgb(var(--oc-e) / 0) 100%);
+  --oc-streak: linear-gradient(90deg, rgb(var(--oc-e) / 0) 0%, rgb(var(--oc-e) / .55) 34%, rgb(var(--oc-hi) / 1) 50%, rgb(var(--oc-e) / .55) 66%, rgb(var(--oc-e) / 0) 100%);
+}
+.site-header { --eh: 92px; --mi: 56px; }
+@media (max-width: 900px) { .site-header { --eh: 76px; } }
+@media (max-width: 600px) { .site-header { --eh: 52px; --mi: 46px; --oc-streak-w: 64px; } }
+@media (max-width: 370px) { .site-header { --eh: 44px; } }
+
+/* ---- Emblem: settles in on load, one full turn on hover ---- */
+.brand { position: relative; perspective: 900px; }
+.brand-emblem { transform-origin: 50% 50%; animation: oc-emblem-in var(--oc-settle) var(--oc-ease) both; }
+.brand:hover .brand-emblem, .brand:focus-visible .brand-emblem { animation: oc-emblem-turn var(--oc-turn) var(--oc-ease) both; }
 @keyframes oc-emblem-in { from { opacity: 0; transform: rotateY(-75deg) scale(.92); } to { opacity: 1; transform: none; } }
 @keyframes oc-emblem-turn { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
 
-@media (prefers-reduced-motion: reduce) {
-  .brand-emblem, .brand:hover .brand-emblem, .brand:focus-visible .brand-emblem { animation: none; }
-  .menu-icon, .menu-btn[aria-expanded="true"] .menu-icon, .menu-btn:hover .menu-icon { transition: none; transform: none; }
-}
-/* Blend the whole button (not the 3D-transformed image) into the header plate, so the artwork's white disappears */
-.menu-btn { mix-blend-mode: multiply; }
-.menu-icon { mix-blend-mode: normal; }
-
-/* ---- Living energy (Owner request, 2 Dec 2026) ----
-   A light overlay above the blue arc at the C junction of the emblem. The logo file itself is untouched.
-   Geometry is relative to the emblem height (--eh); the emblem aspect ratio is 1225/594. */
-.brand { position: relative; --eh: 92px; }
+/* ---- Arc: where the pulse arrives (overlay above the blue arc at the C junction).
+   Geometry follows the emblem height --eh; emblem aspect 1225/594, arc centre at 1.82eh / .51eh. */
 .brand::after {
   content: ""; position: absolute; pointer-events: none;
-  left: calc(var(--eh) * 2.062 * 0.875 - var(--eh) * 0.2);
-  top: calc(var(--eh) * 0.2);
-  width: calc(var(--eh) * 0.4); height: calc(var(--eh) * 0.62);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(160, 215, 255, .95) 0%, rgba(40, 150, 255, .6) 28%, rgba(10, 132, 245, .18) 55%, rgba(10, 132, 245, 0) 72%);
-  mix-blend-mode: screen; filter: blur(3px); opacity: 0;
-  animation: oc-energy 3.2s 1.4s infinite;
-  transition: opacity .3s;
+  left: calc(var(--eh) * 1.57); top: calc(var(--eh) * .14);
+  width: calc(var(--eh) * .5); height: calc(var(--eh) * .74);
+  background: var(--oc-glow); filter: blur(1.5px); opacity: 0;
+  animation: oc-arc var(--oc-cycle) var(--oc-breathe) var(--oc-start) infinite;
 }
-@keyframes oc-energy {
-  0%   { opacity: .35; transform: scale(.92); }
-  8%   { opacity: .9;  transform: scale(1.04); }
-  11%  { opacity: .45; }
-  14%  { opacity: .95; transform: scale(1.08) translateY(-1px); }
-  22%  { opacity: .55; transform: scale(.98); }
-  40%  { opacity: .7;  transform: scale(1.02); }
-  52%  { opacity: .4;  transform: scale(.95); }
-  55%  { opacity: .85; transform: scale(1.06) translateY(1px); }
-  58%  { opacity: .5; }
-  75%  { opacity: .75; transform: scale(1.01); }
-  100% { opacity: .35; transform: scale(.92); }
+@keyframes oc-arc {
+  0%, 46% { opacity: .25; transform: scale(.96); }
+  51%     { opacity: .85; transform: scale(1.04); }
+  54%     { opacity: .6; }
+  57%     { opacity: .78; transform: scale(1.02); }   /* one soft flicker: it is alive */
+  70%     { opacity: .42; transform: scale(.99); }
+  100%    { opacity: .25; transform: scale(.96); }
 }
-/* While the emblem turns on hover, the energy steps aside */
-.brand:hover::after, .brand:focus-visible::after { animation: none; opacity: 0; }
-@media (max-width: 900px) { .brand { --eh: 76px; } }
-@media (max-width: 600px) { .brand { --eh: 52px; } }
-@media (max-width: 370px) { .brand { --eh: 44px; } }
-@media (prefers-reduced-motion: reduce) { .brand::after { animation: none; opacity: .6; } }
-/* Living energy: stronger halo */
-.brand::after {
-  left: calc(var(--eh) * 2.062 * 0.875 - var(--eh) * 0.33);
-  top: calc(var(--eh) * 0.06);
-  width: calc(var(--eh) * 0.66); height: calc(var(--eh) * 0.9);
-  background: radial-gradient(ellipse at center, rgba(225, 245, 255, 1) 0%, rgba(90, 185, 255, .95) 16%, rgba(20, 140, 255, .55) 34%, rgba(10, 132, 245, .18) 54%, rgba(10, 132, 245, 0) 70%);
-  filter: blur(2px);
-}
-/* Living energy: on a light header the glow must be coloured, not screened */
-.brand::after {
-  mix-blend-mode: normal;
-  background: radial-gradient(ellipse at center, rgba(200, 235, 255, .95) 0%, rgba(60, 165, 255, .8) 14%, rgba(10, 132, 245, .45) 32%, rgba(10, 132, 245, .14) 52%, rgba(10, 132, 245, 0) 68%);
-}
+/* while the emblem turns on hover the arc light steps aside (visibility keeps the clock in sync) */
+.brand:hover::after, .brand:focus-visible::after { visibility: hidden; }
 
-/* ---- Living energy in the menu cube (same palette and rhythm as the emblem) ---- */
-.menu-btn { position: relative; --mi: 64px; }
-/* bring the cube's blue into the emblem's blue */
-.menu-icon { filter: hue-rotate(10deg) saturate(.92); }
-/* core flicker at the centre of the cube */
-.menu-btn::after {
-  content: ""; position: absolute; pointer-events: none;
-  left: calc(var(--mi) * 0.5 - var(--mi) * 0.3); top: calc(50% - var(--mi) * 0.3);
-  width: calc(var(--mi) * 0.6); height: calc(var(--mi) * 0.6); border-radius: 50%;
-  background: radial-gradient(circle at center, rgba(200, 235, 255, .95) 0%, rgba(60, 165, 255, .8) 16%, rgba(10, 132, 245, .42) 36%, rgba(10, 132, 245, .12) 56%, rgba(10, 132, 245, 0) 70%);
-  filter: blur(1.5px); opacity: 0;
-  animation: oc-energy 3.2s 1.8s infinite;
-}
-/* energy spreading outward: a ring that diverges from the core */
-.menu-btn::before {
-  content: ""; position: absolute; pointer-events: none;
-  left: calc(var(--mi) * 0.5 - var(--mi) * 0.5); top: calc(50% - var(--mi) * 0.5);
-  width: var(--mi); height: var(--mi); border-radius: 50%;
-  border: 2px solid rgba(10, 132, 245, .55);
-  box-shadow: 0 0 10px rgba(10, 132, 245, .35), inset 0 0 8px rgba(10, 132, 245, .25);
-  opacity: 0; transform: scale(.25);
-  animation: oc-diverge 3.2s 1.8s infinite cubic-bezier(.2, .7, .2, 1);
-}
-@keyframes oc-diverge {
-  0%, 6%  { opacity: 0;   transform: scale(.25); }
-  10%     { opacity: .85; transform: scale(.35); }
-  45%     { opacity: 0;   transform: scale(1.35); }
-  100%    { opacity: 0;   transform: scale(1.35); }
-}
-/* opening the menu: a brighter burst */
-.menu-btn[aria-expanded="true"]::before { animation: oc-burst .9s cubic-bezier(.2, .7, .2, 1) 1, oc-diverge 3.2s .9s infinite cubic-bezier(.2, .7, .2, 1); }
-@keyframes oc-burst { 0% { opacity: 0; transform: scale(.3); border-width: 3px; } 15% { opacity: 1; } 100% { opacity: 0; transform: scale(1.8); border-width: 1px; } }
-@media (max-width: 600px) { .menu-btn { --mi: 50px; } }
-@media (prefers-reduced-motion: reduce) { .menu-btn::after { animation: none; opacity: .55; } .menu-btn::before { animation: none; opacity: 0; } }
-/* burst wins over the regular rhythm while it plays */
-.menu-btn[aria-expanded="true"]::before { animation: oc-diverge 3.2s .9s infinite cubic-bezier(.2, .7, .2, 1), oc-burst .9s cubic-bezier(.2, .7, .2, 1) 1; }
-
-/* Name underline, as in the original logo: a thin metallic line with a bright glint in the middle */
+/* ---- Name underline: the titanium line of the original logo; the pulse runs through it ---- */
 .brand-name { position: relative; }
 .brand-name::after {
   content: ""; position: absolute; left: 2%; right: 2%; bottom: 2px; height: 2px; border-radius: 2px;
-  background: linear-gradient(90deg, rgba(120, 126, 133, 0) 0%, #8E949A 18%, #C9CDD1 40%, #FFFFFF 50%, #C9CDD1 60%, #8E949A 82%, rgba(120, 126, 133, 0) 100%);
-  background-size: 200% 100%; background-position: 50% 0;
-  box-shadow: 0 0 6px rgba(255, 255, 255, .55);
-  animation: oc-glint 6s 2s ease-in-out infinite;
+  background:
+    var(--oc-streak) no-repeat calc(100% + var(--oc-streak-w)) 0 / var(--oc-streak-w) 100%,
+    linear-gradient(90deg, rgba(142, 148, 154, 0) 0%, var(--oc-metal) 18%, #C3C7CB 50%, var(--oc-metal) 82%, rgba(142, 148, 154, 0) 100%);
+  animation: oc-glint var(--oc-cycle) linear var(--oc-start) infinite;
 }
-@keyframes oc-glint { 0%, 100% { background-position: 50% 0; } 45% { background-position: 0% 0; } 55% { background-position: 100% 0; } }
+@keyframes oc-glint {
+  0%, 36%   { background-position: calc(100% + var(--oc-streak-w)) 0, 0 0; }
+  50%, 100% { background-position: calc(0% - var(--oc-streak-w)) 0, 0 0; }
+}
 @media (max-width: 600px) { .brand-name::after { height: 1.5px; bottom: 1px; } }
-@media (prefers-reduced-motion: reduce) { .brand-name::after { animation: none; } }
+
+/* ---- Energy line: an invisible track at the underline's height, from the cube (or the
+   navigation) to the name. Only the travelling pulse is ever seen on it.
+   It is a flex item between the brand and the menu; its negative margins cancel the two
+   extra gaps, so the header layout is exactly as before. ---- */
+.header-row::after {
+  content: ""; order: 1; flex: 1 1 0; min-width: 0; height: 2px; pointer-events: none;
+  align-self: flex-end; margin: 0 -20px calc((var(--header-h) - var(--eh)) / 2 + 2px) -20px;
+  background: var(--oc-streak) no-repeat calc(100% + var(--oc-streak-w)) 0 / var(--oc-streak-w) 100%;
+  filter: drop-shadow(0 0 3px rgb(var(--oc-e) / .45));
+  animation: oc-flow var(--oc-cycle) linear var(--oc-start) infinite;
+}
+.header-row > .menu-btn, .header-row > .site-nav { order: 2; }
+@keyframes oc-flow {
+  0%, 8%    { background-position: calc(100% + var(--oc-streak-w)) 0; }
+  38%, 100% { background-position: calc(0% - var(--oc-streak-w)) 0; }
+}
+@media (max-width: 600px) { .header-row::after { display: none; } }
+
+/* ---- Menu cube: a quiet echo of the emblem, the source of the pulse ---- */
+.menu-btn {
+  position: relative; padding: 0; border: 0; background: transparent; border-radius: 18px;
+  align-items: center; gap: 10px; perspective: 600px;
+  mix-blend-mode: multiply; /* the whole button multiplies into #EBE2E3, so the artwork's white disappears */
+}
+@media (max-width: 1560px) { .menu-btn { display: inline-flex; } }
+.menu-btn:focus-visible { outline: 2px solid var(--energy); outline-offset: 4px; }
+.menu-icon {
+  display: block; width: var(--mi); height: var(--mi); background: transparent;
+  filter: hue-rotate(10deg) saturate(.8); /* the cube's blue moved onto the emblem's blue, a little quieter */
+  transform-style: preserve-3d; transition: transform var(--oc-turn) var(--oc-ease);
+}
+.menu-btn:hover .menu-icon, .menu-btn:focus-visible .menu-icon { transform: rotateY(20deg); }
+.menu-btn[aria-expanded="true"] .menu-icon { transform: rotateY(360deg); } /* one full turn; closing turns back */
+.menu-label { font: 500 0.72rem var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 600px) { .menu-label { display: none; } }
+
+/* core: the same glow as the arc, smaller, and it lights first */
+.menu-btn::after {
+  content: ""; position: absolute; pointer-events: none;
+  left: calc(var(--mi) * .25); top: calc(50% - var(--mi) * .25);
+  width: calc(var(--mi) * .5); height: calc(var(--mi) * .5);
+  background: var(--oc-glow); filter: blur(1px); opacity: 0;
+  animation: oc-core var(--oc-cycle) var(--oc-breathe) var(--oc-start) infinite;
+}
+@keyframes oc-core {
+  0%      { opacity: .25; transform: scale(.96); }
+  5%      { opacity: .72; transform: scale(1.04); }
+  8%      { opacity: .5; }
+  11%     { opacity: .62; transform: scale(1.02); }
+  26%     { opacity: .3;  transform: scale(.98); }
+  100%    { opacity: .25; transform: scale(.96); }
+}
+/* emission: one thin ring diverges from the core as the pulse leaves */
+.menu-btn::before {
+  content: ""; position: absolute; pointer-events: none;
+  left: 0; top: calc(50% - var(--mi) * .5); width: var(--mi); height: var(--mi); border-radius: 50%;
+  border: 1.5px solid rgb(var(--oc-e) / .6); opacity: 0; transform: scale(.3);
+  animation: oc-diverge var(--oc-cycle) var(--oc-ease) var(--oc-start) infinite;
+}
+@keyframes oc-diverge {
+  0%, 2% { opacity: 0;   transform: scale(.3); }
+  5%     { opacity: .5;  transform: scale(.42); }
+  28%    { opacity: 0;   transform: scale(1.3); }
+  100%   { opacity: 0;   transform: scale(1.3); }
+}
+/* opening the menu: a brighter burst over the running rhythm, as long as the cube's turn.
+   oc-diverge keeps its place and timing in the list, so the clock is not restarted. */
+.menu-btn[aria-expanded="true"]::before {
+  animation: oc-diverge var(--oc-cycle) var(--oc-ease) var(--oc-start) infinite, oc-burst var(--oc-turn) var(--oc-ease) 1;
+}
+@keyframes oc-burst {
+  0%   { opacity: 0; transform: scale(.3); border-width: 2.5px; }
+  15%  { opacity: .9; }
+  100% { opacity: 0; transform: scale(1.6); border-width: 1px; }
+}
+
+/* ---- Reduced motion: everything stands still (the global rule above also stops all
+   animation); the arc and core keep a faint static glow, the pulse is not shown ---- */
+@media (prefers-reduced-motion: reduce) {
+  .brand-emblem, .brand:hover .brand-emblem, .brand:focus-visible .brand-emblem { animation: none; }
+  .brand::after { animation: none; opacity: .45; }
+  .brand-name::after, .header-row::after { animation: none; }
+  .menu-icon, .menu-btn[aria-expanded="true"] .menu-icon, .menu-btn:hover .menu-icon { transition: none; transform: none; }
+  .menu-btn::after { animation: none; opacity: .4; }
+  .menu-btn::before, .menu-btn[aria-expanded="true"]::before { animation: none; opacity: 0; }
+}
+
+/* ==========================================================================
+   Public brand "OperaCore" (Owner 2026-12-02)
+   The header name is one word now, so it is set a little larger to keep its weight.
+   The footer and About use the same lockup as the header: the approved emblem with the typed name
+   on its bottom line and the titanium underline, on the plate colour.
+   ========================================================================== */
+.brand-name { font-size: 2.85rem; }
+@media (max-width: 900px) { .brand-name { font-size: 2.3rem; } }
+@media (max-width: 600px) { .brand-name { font-size: 1.62rem; } }
+@media (max-width: 370px) { .brand-name { font-size: 1.42rem; } }
+
+.lockup { display: inline-flex; align-items: flex-end; gap: 12px; white-space: nowrap; }
+.lockup .brand-emblem { height: 52px; width: auto; border-radius: var(--r-sm); }
+.lockup-name {
+  position: relative; padding-bottom: 6px; color: var(--black);
+  font-family: var(--font-display); font-weight: 700; font-size: 1.55rem; line-height: 1; letter-spacing: -0.015em;
+}
+.lockup-name::after {
+  content: ""; position: absolute; left: 2%; right: 2%; bottom: 1px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(142, 148, 154, 0) 0%, var(--oc-metal) 18%, #C3C7CB 50%, var(--oc-metal) 82%, rgba(142, 148, 154, 0) 100%);
+}
+.lockup-lg { gap: clamp(12px, 1.6vw, 22px); }
+.lockup-lg .brand-emblem { height: clamp(52px, 5.4vw, 92px); }
+.lockup-lg .lockup-name { font-size: clamp(1.6rem, 0.9rem + 1.7vw, 2.6rem); padding-bottom: clamp(7px, 0.8vw, 11px); }
+.logo-plate-sm { width: auto; justify-self: start; padding: 14px 18px; }
+.ph-logo { padding: clamp(20px, 3vw, 40px); }
+
+/* ==========================================================================
+   Living diagrams (v5.3): one organism, one rhythm
+   --------------------------------------------------------------------------
+   The HTML diagrams share the illustrations' 12 s loop (two 6 s header energy cycles):
+     0-40 %   assembled; an energy pulse passes the nodes in order (a thin bar lights on each)
+     40-60 %  the nodes breathe slightly apart over the blue energy line that binds them
+     66-86 %  they glide back together
+   Nodes move by transform only and never fade; only light (bars, pulses) changes opacity.
+   Markup: list = .oc-org.oc-nN, node = .oc-node.oc-iK (src/visuals.mjs).
+   ========================================================================== */
+:root { --oc-loop: 12s; --oc-step: .45s; --oc-line: rgb(var(--oc-e) / .3); }
+.oc-i0 { --i: 0; } .oc-i1 { --i: 1; } .oc-i2 { --i: 2; } .oc-i3 { --i: 3; } .oc-i4 { --i: 4; }
+.oc-i5 { --i: 5; } .oc-i6 { --i: 6; } .oc-i7 { --i: 7; } .oc-i8 { --i: 8; } .oc-i9 { --i: 9; }
+.oc-n2 { --n: 2; } .oc-n3 { --n: 3; } .oc-n4 { --n: 4; } .oc-n5 { --n: 5; } .oc-n6 { --n: 6; }
+.oc-n7 { --n: 7; } .oc-n8 { --n: 8; } .oc-n9 { --n: 9; } .oc-n10 { --n: 10; }
+.oc-org { position: relative; --ox: 7px; --oy: 0px; }
+.oc-node {
+  --d: calc(var(--i, 0) - (var(--n, 1) - 1) / 2);
+  animation: oc-apart var(--oc-loop) var(--oc-breathe) infinite;
+}
+@keyframes oc-apart {
+  0%, 40% { transform: none; }
+  60%, 66% { transform: translate(calc(var(--d) * var(--ox)), calc(var(--d) * var(--oy))); }
+  86%, 100% { transform: none; }
+}
+/* the pulse lighting each node in turn */
+.lc-phase::after, .flow-step::after, .org-dirs .org-node::after, .learn-compact li::after,
+.ph-stages li::after, .fv-card a::after, .ob-app a::after {
+  content: ""; position: absolute; left: 14px; right: 14px; top: -1px; height: 2px; border-radius: 2px; pointer-events: none;
+  background: linear-gradient(90deg, rgb(var(--oc-e) / 0), rgb(var(--oc-e) / 1) 50%, rgb(var(--oc-e) / 0));
+  opacity: 0; animation: oc-lit var(--oc-loop) linear infinite;
+  animation-delay: calc(.3s + var(--i, 0) * var(--oc-step));
+}
+.org-dirs .org-node, .learn-compact li, .ph-stages li, .fv-card a, .ob-app a { position: relative; }
+.ob-app a::after { animation-delay: 4.2s; } /* the applications light as the energy reaches them from the core */
+@keyframes oc-lit { 0% { opacity: 0; } 1.5% { opacity: 1; } 8% { opacity: .2; } 13%, 100% { opacity: 0; } }
+
+/* energy lines: a faint blue line with a bright pulse travelling along it */
+@keyframes oc-flow-x { 0%, 3% { background-position: -50% 0, 0 0; } 36%, 100% { background-position: 150% 0, 0 0; } }
+@keyframes oc-flow-y { 0%, 3% { background-position: 0 -50%, 0 0; } 36%, 100% { background-position: 0 150%, 0 0; } }
+.oc-flow-x-bg, .lc-phases::before, .flow-steps::before, .org-dirs::before, .i2i-steps::before {
+  background: linear-gradient(90deg, rgb(var(--oc-e) / 0), rgb(var(--oc-e) / .95), rgb(var(--oc-e) / 0)) no-repeat -50% 0 / 30% 100%,
+              linear-gradient(var(--oc-line), var(--oc-line));
+  animation: oc-flow-x var(--oc-loop) linear infinite;
+}
+.org-link, .fv-card::after {
+  background: linear-gradient(180deg, rgb(var(--oc-e) / 0), rgb(var(--oc-e) / .95), rgb(var(--oc-e) / 0)) no-repeat 0 -50% / 100% 40%,
+              linear-gradient(var(--oc-line), var(--oc-line));
+  animation: oc-flow-y var(--oc-loop) linear infinite;
+}
+.fv-card::after { transform: translateX(-1px); animation-delay: .9s; }
+.org-link + .org-node + .org-link { animation-delay: .45s; }
+
+/* rows: one line runs behind the nodes; the gaps show it, more of it as they breathe apart */
+@media (min-width: 901px) {
+  .lc-phases::before, .flow-steps::before {
+    content: ""; position: absolute; left: 0; right: 0; height: 2px; z-index: 0; border-radius: 2px;
+  }
+  .lc-phases::before { top: 26px; }
+  .flow-steps::before { top: 50%; }
+  .lc-phase, .flow-step { z-index: 1; }
+  .lc-phase + .lc-phase::before, .flow-step + .flow-step::before { display: none; }
+}
+.org-dirs { border-top: 0; }
+.org-dirs::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 2px; }
+.org-link { width: 2px; }
+
+/* the foundation: the applications breathe apart above OperaCore; their links carry the pulse */
+.fv-products { --ox: 8px; }
+/* one brain: the applications drift outward from the core and back; the links reach under it */
+.ob-apps { position: relative; z-index: 0; }
+.ob-core { position: relative; z-index: 1; }
+.ob-left .ob-app { --d: -1.3; } .ob-right .ob-app { --d: 1.3; }
+.ob-app::after {
+  width: calc(clamp(20px, 3.4vw, 56px) + 14px);
+  background: linear-gradient(90deg, rgb(var(--oc-e) / 0), rgb(var(--oc-e) / .95), rgb(var(--oc-e) / 0)) no-repeat -50% 0 / 40% 100%,
+              linear-gradient(var(--oc-line), var(--oc-line));
+  animation: oc-flow-x var(--oc-loop) linear infinite; animation-delay: 2.4s;
+}
+.ob-right .ob-app::after { animation-name: oc-flow-x-rev; }
+@keyframes oc-flow-x-rev { 0%, 3% { background-position: 150% 0, 0 0; } 36%, 100% { background-position: -50% 0, 0 0; } }
+.ob-left .ob-app::after { animation-name: oc-flow-x-rev; }
+.ob-right .ob-app::after { animation-name: oc-flow-x; }
+
+/* learning columns (inline SVG): the columns breathe apart; a thread through their top edges holds them */
+.learn-wide { --n: 6; --ox: 6px; --oy: 0px; }
+.la-col { --d: calc(var(--i, 0) - 2.5); animation: oc-apart var(--oc-loop) var(--oc-breathe) infinite; }
+.la-link {
+  opacity: 0; transform-box: view-box; transform-origin: 474px 0;
+  animation: la-link var(--oc-loop) var(--oc-breathe) infinite, oc-dash 3s linear infinite;
+}
+@keyframes la-link { 0%, 40% { opacity: 0; transform: none; } 52% { opacity: .9; } 60%, 66% { opacity: .9; transform: scaleX(1.04545); } 80% { opacity: .4; } 86%, 100% { opacity: 0; transform: none; } }
+@keyframes oc-dash { to { stroke-dashoffset: -96; } }
+.la-pulse { animation: la-pulse var(--oc-loop) linear infinite; }
+@keyframes la-pulse { 0%, 4% { stroke-dashoffset: 10; } 36%, 100% { stroke-dashoffset: -100; } }
+
+/* many agents: each block drifts on its own; no energy ever connects them (the contrast) */
+.pv-cube { animation: pv-drift var(--oc-loop) var(--oc-breathe) infinite; }
+.pv-q0 { --px: 3px; --py: -4px; animation-delay: -1s; }  .pv-q1 { --px: -4px; --py: 2px; animation-delay: -4s; }
+.pv-q2 { --px: 2px; --py: 4px; animation-delay: -7s; }   .pv-q3 { --px: -3px; --py: -3px; animation-delay: -2.5s; }
+.pv-q4 { --px: 4px; --py: 1px; animation-delay: -9s; }   .pv-q5 { --px: -2px; --py: 4px; animation-delay: -5.5s; }
+@keyframes pv-drift { 0%, 100% { transform: none; } 50% { transform: translate(var(--px), var(--py)); } }
+
+/* hero stages: the bars light from the first to the last */
+.ph-stages ol { --ox: 0px; --oy: 3px; }
+
+/* information to intelligence: one pulse runs 1 -> 10, waits at "Authorized action" (the human
+   approval gate), reaches "Adaptation" and returns to "Perception", closing the loop */
+.i2i-dot { position: relative; }
+.i2i-dot::after {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgb(var(--oc-hi) / .95) 0 22%, rgb(var(--oc-e) / .85) 34%, rgb(var(--oc-e) / .25) 58%, rgb(var(--oc-e) / 0) 72%);
+  opacity: 0; animation: i2i-lit var(--oc-loop) linear infinite; animation-delay: var(--t, 0s);
+}
+.i2i-s0 { --t: 0s; } .i2i-s1 { --t: .6s; } .i2i-s2 { --t: 1.2s; } .i2i-s3 { --t: 1.8s; } .i2i-s4 { --t: 2.4s; } .i2i-s5 { --t: 3s; }
+.i2i-s6 { --t: 3.6s; } .i2i-s7 { --t: 5.28s; } .i2i-s8 { --t: 5.76s; } .i2i-s9 { --t: 6.24s; }
+.i2i-s6 .i2i-dot::after, .i2i-s9 .i2i-dot::after { animation-name: i2i-hold; }
+@keyframes i2i-lit { 0% { opacity: 0; } 1% { opacity: 1; } 6% { opacity: .15; } 9%, 100% { opacity: 0; } }
+@keyframes i2i-hold { 0% { opacity: 0; } 1%, 9% { opacity: 1; } 14% { opacity: .15; } 17%, 100% { opacity: 0; } }
+@media (min-width: 901px) {
+  .i2i-steps::before { animation: none; background: var(--oc-line); }
+  .i2i-steps::after {
+    content: ""; position: absolute; left: -9px; top: 7px; width: 100%; height: 18px; pointer-events: none;
+    background: radial-gradient(circle, rgb(var(--oc-hi) / 1) 0 2px, rgb(var(--oc-e) / .95) 3.5px, rgb(var(--oc-e) / .3) 6px, rgb(var(--oc-e) / 0) 9px) no-repeat 0 0 / 18px 18px;
+    animation: i2i-pulse var(--oc-loop) infinite;
+  }
+}
+@keyframes i2i-pulse {
+  0%      { transform: translateX(5%);  opacity: 1; animation-timing-function: linear; }
+  30%     { transform: translateX(65%); opacity: 1; }
+  40%     { transform: translateX(65%); opacity: 1; animation-timing-function: linear; }   /* approval gate */
+  52%     { transform: translateX(95%); opacity: 1; }
+  56%     { transform: translateX(95%); opacity: 1; animation-timing-function: var(--oc-breathe); }
+  80%     { transform: translateX(5%);  opacity: .4; }                                     /* the loop closes */
+  90%, 100% { transform: translateX(5%); opacity: 1; }
+}
+
+/* phones and tablets: lists stack, so nodes breathe vertically (single column) or only light up */
+@media (max-width: 900px) {
+  .oc-org { --ox: 0px; --oy: 0px; }
+  .flow-steps { --oy: 3px; }
+}
+@media (max-width: 480px) { .lc-phases { --oy: 3px; } }
+@media (max-width: 640px) { .learn-compact { --oy: 3px; } }
+@media (max-width: 600px) { .fv-products { --oy: 3px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-node, .la-col, .pv-cube { transform: none; }
+  .la-link { opacity: 0; }
+}
+.ob { --ox: 9px; --oy: 0px; }
+@media (max-width: 900px) { .ob { --ox: 0px; } }

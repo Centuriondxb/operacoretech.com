@@ -1,4 +1,4 @@
-// OperaCore Tech site script: menu, copy address, contact form.
+// OperaCore site script: menu, copy address, contact form.
 // The site is static: the form never claims a message was sent. It prepares an
 // e-mail in the visitor's own mail app; sending happens only there.
 (function () {
